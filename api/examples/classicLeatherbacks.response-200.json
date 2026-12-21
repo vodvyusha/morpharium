@@ -1,0 +1,119 @@
+{
+  "catalog_version": "0.2.0",
+  "model_version": "mvp-1",
+  "assumptions": [
+    "INDEPENDENT_ASSORTMENT",
+    "MENDELIAN_MODEL",
+    "ILLUSTRATIVE_APPEARANCE"
+  ],
+  "loci": {
+    "hypo": [
+      {
+        "genotype": [
+          "H",
+          "H"
+        ],
+        "phenotype": "normal",
+        "probability": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      }
+    ],
+    "trans": [
+      {
+        "genotype": [
+          "T",
+          "T"
+        ],
+        "phenotype": "normal",
+        "probability": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      }
+    ],
+    "scalation": [
+      {
+        "genotype": [
+          "S",
+          "S"
+        ],
+        "phenotype": "standard",
+        "probability": {
+          "numerator": 1,
+          "denominator": 4
+        }
+      },
+      {
+        "genotype": [
+          "S",
+          "s"
+        ],
+        "phenotype": "leatherback",
+        "probability": {
+          "numerator": 1,
+          "denominator": 2
+        }
+      },
+      {
+        "genotype": [
+          "s",
+          "s"
+        ],
+        "phenotype": "silkback",
+        "probability": {
+          "numerator": 1,
+          "denominator": 4
+        }
+      }
+    ]
+  },
+  "phenotypes": [
+    {
+      "phenotype": {
+        "hypo": "normal",
+        "trans": "normal",
+        "scalation": "leatherback"
+      },
+      "probability": {
+        "numerator": 1,
+        "denominator": 2
+      }
+    },
+    {
+      "phenotype": {
+        "hypo": "normal",
+        "trans": "normal",
+        "scalation": "silkback"
+      },
+      "probability": {
+        "numerator": 1,
+        "denominator": 4
+      }
+    },
+    {
+      "phenotype": {
+        "hypo": "normal",
+        "trans": "normal",
+        "scalation": "standard"
+      },
+      "probability": {
+        "numerator": 1,
+        "denominator": 4
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SILKBACK_POSSIBLE",
+      "severity": "welfare",
+      "message": "У Silkback практически отсутствует чешуя. В исследовании отмечена повышенная потеря воды.",
+      "source_id": "sakich_tattersall_2021",
+      "probability": {
+        "numerator": 1,
+        "denominator": 4
+      }
+    }
+  ]
+}

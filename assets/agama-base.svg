@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="620" class="dragon" viewBox="70 75 675 310" role="img" aria-label="Бородатая агама — вид сверху" style="--dragon-color:#d9a873;--dragon-light:#e7bf8c;--dragon-dark:#b98253">
+<style>
+    .dragon .body { fill:var(--dragon-color,#d9a873); }
+    .dragon .body-dark { fill:var(--dragon-dark,#b98253); }
+    .dragon .outline { stroke:#705d43; stroke-width:1.6; stroke-linejoin:round; }
+    .dragon .facet-light { fill:var(--dragon-light,#e7bf8c); }
+    .dragon .facet-dark { fill:var(--dragon-dark,#b98253); opacity:.4; }
+    .dragon .dorsal-panel { fill:var(--dragon-light,#e7bf8c); opacity:.28; }
+    .dragon .head-plate { fill:var(--dragon-dark,#b98253); opacity:.22; }
+    .dragon .pattern { fill:#89663e; opacity:.55; }
+    .dragon.hypo .pattern { opacity:.16; }
+    .dragon .nail { fill:#65513d; }
+    .dragon.hypo .nail { fill:#f6edcf; }
+    .dragon .digit-outline,.dragon .digit-fill { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .dragon .digit-outline { stroke:#705d43; stroke-width:4.6; }
+    .dragon .digit-fill { stroke:var(--dragon-color,#d9a873); stroke-width:2; }
+    .dragon .limb-fold,.dragon .face-line { fill:none; stroke:#957249; stroke-width:1.2; stroke-linecap:round; }
+    .dragon .spine-line { fill:none; stroke:#b1824f; stroke-width:1; opacity:.65; }
+    .dragon .dorsal-tubercles { fill:#a47a48; }
+    .dragon .scales-mark { fill:none; stroke:#a47a48; stroke-width:1; opacity:.5; }
+    .dragon.leatherback .dorsal-tubercles { visibility:hidden; }
+    .dragon.leatherback .dorsal-texture { opacity:.12; }
+    .dragon.silkback .spike,.dragon.silkback .texture { opacity:0; }
+    .dragon .eye-rim { fill:#aa804a; }
+    .dragon .iris { fill:#cbb46b; }
+    .dragon.trans .iris { fill:#302c23; }
+    .dragon .pupil { fill:#302c23; }
+    .dragon .nostrils { fill:#795d3b; }
+
+</style>
+    <title>Бородатая агама — вид сверху</title>
+    <!-- Strict dorsal view. The two pairs of limbs share the same geometry. -->
+    <g class="limb front-leg"><g class="digit-outline"><path d="M191 147L170 139 155 135"/><path d="M191 146L177 131 166 125"/><path d="M193 145L188 128 180 121"/><path d="M195 147L198 133 195 126"/><path d="M196 150L207 145 210 137"/></g><g class="digit-fill"><path d="M191 147L170 139 155 135"/><path d="M191 146L177 131 166 125"/><path d="M193 145L188 128 180 121"/><path d="M195 147L198 133 195 126"/><path d="M196 150L207 145 210 137"/></g>
+    <path class="body outline" d="M251 205L233 192 222 178 195 158 186 152 188 143 197 141 204 151 231 161 247 181 266 190Z"/>
+    <path class="limb-fold" d="M240 185L228 170 199 153"/>
+    <g class="nail"><polygon points="155,132 150,134 156,137"/><polygon points="165,122 161,121 166,127"/><polygon points="179,119 176,116 182,123"/><polygon points="193,124 194,120 197,127"/><polygon points="208,135 213,133 212,139"/></g></g>
+    <g class="limb front-leg" transform="translate(0 460) scale(1 -1)"><g class="digit-outline"><path d="M191 147L170 139 155 135"/><path d="M191 146L177 131 166 125"/><path d="M193 145L188 128 180 121"/><path d="M195 147L198 133 195 126"/><path d="M196 150L207 145 210 137"/></g><g class="digit-fill"><path d="M191 147L170 139 155 135"/><path d="M191 146L177 131 166 125"/><path d="M193 145L188 128 180 121"/><path d="M195 147L198 133 195 126"/><path d="M196 150L207 145 210 137"/></g>
+    <path class="body outline" d="M251 205L233 192 222 178 195 158 186 152 188 143 197 141 204 151 231 161 247 181 266 190Z"/>
+    <path class="limb-fold" d="M240 185L228 170 199 153"/>
+    <g class="nail"><polygon points="155,132 150,134 156,137"/><polygon points="165,122 161,121 166,127"/><polygon points="179,119 176,116 182,123"/><polygon points="193,124 194,120 197,127"/><polygon points="208,135 213,133 212,139"/></g></g>
+    <g class="limb hind-leg"><g class="digit-outline"><path d="M443 128L424 118 412 110"/><path d="M444 126L435 108 426 99"/><path d="M447 126L446 104 441 96"/><path d="M450 128L458 111 455 103"/><path d="M452 131L470 123 471 115"/></g><g class="digit-fill"><path d="M443 128L424 118 412 110"/><path d="M444 126L435 108 426 99"/><path d="M447 126L446 104 441 96"/><path d="M450 128L458 111 455 103"/><path d="M452 131L470 123 471 115"/></g>
+    <path class="body outline" d="M414 187L439 166 461 158 449 144 440 137 435 126 442 117 454 130 458 140 481 160 485 171 479 180 467 181 451 175 433 205Z"/>
+    <path class="limb-fold" d="M424 190L448 170 466 166M450 135L451 143 469 165"/>
+    <g class="nail"><polygon points="411,107 407,107 414,113"/><polygon points="425,97 422,94 428,101"/><polygon points="440,94 439,90 444,98"/><polygon points="453,101 455,97 458,105"/><polygon points="469,113 473,110 473,118"/></g></g>
+    <g class="limb hind-leg" transform="translate(0 460) scale(1 -1)"><g class="digit-outline"><path d="M443 128L424 118 412 110"/><path d="M444 126L435 108 426 99"/><path d="M447 126L446 104 441 96"/><path d="M450 128L458 111 455 103"/><path d="M452 131L470 123 471 115"/></g><g class="digit-fill"><path d="M443 128L424 118 412 110"/><path d="M444 126L435 108 426 99"/><path d="M447 126L446 104 441 96"/><path d="M450 128L458 111 455 103"/><path d="M452 131L470 123 471 115"/></g>
+    <path class="body outline" d="M414 187L439 166 461 158 449 144 440 137 435 126 442 117 454 130 458 140 481 160 485 171 479 180 467 181 451 175 433 205Z"/>
+    <path class="limb-fold" d="M424 190L448 170 466 166M450 135L451 143 469 165"/>
+    <g class="nail"><polygon points="411,107 407,107 414,113"/><polygon points="425,97 422,94 428,101"/><polygon points="440,94 439,90 444,98"/><polygon points="453,101 455,97 458,105"/><polygon points="469,113 473,110 473,118"/></g></g>
+
+    <path class="body outline tail" d="M427 208L467 214 511 231 555 248 596 257 637 254 677 243 709 225 729 210 717 234 686 256 647 272 604 280 561 276 520 265 478 248 427 252Z"/>
+    <path class="facet-light" d="M445 232L489 238 530 252 572 267 609 272 646 265 682 252 707 236 729 210 717 234 686 256 647 272 604 280 561 276 520 265 478 248 445 246Z"/>
+    <g class="pattern tail-pattern"><polygon points="481,222 493,227 484,250 473,246"/><polygon points="521,238 532,242 525,263 514,259"/><polygon points="561,253 573,256 571,273 559,271"/><polygon points="604,260 615,259 618,275 606,277"/><polygon points="645,254 655,251 662,263 652,267"/><polygon points="684,240 693,235 700,244 692,250"/></g>
+
+    <g class="spike lateral-spines body-dark outline"><polygon points="260,183 253,170 273,177"/><polygon points="279,169 278,154 292,163"/><polygon points="302,158 307,144 316,154"/><polygon points="328,152 335,138 342,151"/><polygon points="355,154 365,139 370,156"/><polygon points="383,163 396,150 398,171"/><polygon points="407,180 421,169 419,193"/></g>
+    <g class="spike lateral-spines body-dark outline" transform="translate(0 460) scale(1 -1)"><polygon points="260,183 253,170 273,177"/><polygon points="279,169 278,154 292,163"/><polygon points="302,158 307,144 316,154"/><polygon points="328,152 335,138 342,151"/><polygon points="355,154 365,139 370,156"/><polygon points="383,163 396,150 398,171"/><polygon points="407,180 421,169 419,193"/></g>
+    <path class="body outline trunk" d="M235 208L255 178 295 151 340 143 382 150 418 170 441 197 449 230 441 263 418 290 382 310 340 317 295 309 255 282 235 252Z"/>
+    <path class="facet-light" d="M244 213L264 184 299 160 340 151 378 157 410 175 430 201 436 224 395 204 341 181 290 193Z"/>
+    <path class="facet-dark" d="M244 247L264 276 299 300 340 309 378 303 410 285 430 259 436 236 395 256 341 279 290 267Z"/>
+    <path class="dorsal-panel" d="M257 230L294 206 341 193 389 208 431 230 389 252 341 267 294 254Z"/>
+    <path class="spine-line" d="M266 230L341 223 424 230"/>
+    <g class="pattern saddles"><polygon points="278,186 297,174 313,179 317,191 300,202 285,197"/><polygon points="323,164 344,160 360,170 355,187 335,185"/><polygon points="371,173 393,181 405,195 394,209 377,198"/><polygon points="278,274 297,286 313,281 317,269 300,258 285,263"/><polygon points="323,296 344,300 360,290 355,273 335,275"/><polygon points="371,287 393,279 405,265 394,251 377,262"/></g>
+    <g class="spike dorsal-tubercles"><polygon points="285,215 290,206 295,215"/><polygon points="315,209 320,200 325,209"/><polygon points="349,211 354,202 359,211"/><polygon points="380,223 385,214 390,223"/><polygon points="285,245 290,254 295,245"/><polygon points="315,251 320,260 325,251"/><polygon points="349,249 354,258 359,249"/><polygon points="380,237 385,246 390,237"/></g>
+    <g class="texture dorsal-texture scales-mark"><path d="m270 210 4-3 4 3m24 13 4-3 4 3m25-27 4-3 4 3m26 20 4-3 4 3m25 11 4-3 4 3m-128 25 4 3 4-3m24-13 4 3 4-3m25 27 4 3 4-3m26-20 4 3 4-3m25-11 4 3 4-3"/></g>
+
+    <!-- A narrow neck and broad angular cheeks make the silhouette distinctive. -->
+    <path class="body-dark outline neck" d="M220 204L247 204 267 220 267 240 247 256 220 256Z"/>
+    <g class="spike head-spines body outline"><polygon points="165,189 164,177 180,183"/><polygon points="185,182 189,168 199,178"/><polygon points="206,177 212,159 222,179"/><polygon points="225,186 240,177 238,201"/></g>
+    <g class="spike head-spines body outline" transform="translate(0 460) scale(1 -1)"><polygon points="165,189 164,177 180,183"/><polygon points="185,182 189,168 199,178"/><polygon points="206,177 212,159 222,179"/><polygon points="225,186 240,177 238,201"/></g>
+    <g class="spike beard-spines body-dark outline"><polygon points="234,202 249,197 241,216"/><polygon points="237,218 252,216 242,231"/></g>
+    <g class="spike beard-spines body-dark outline" transform="translate(0 460) scale(1 -1)"><polygon points="234,202 249,197 241,216"/><polygon points="237,218 252,216 242,231"/></g>
+    <path class="body outline head" d="M103 219L133 197 175 181 210 170 235 184 244 211 244 249 235 276 210 290 175 279 133 263 103 241Z"/>
+    <path class="facet-light" d="M111 223L176 190 208 180 230 193 218 211 152 227Z"/>
+    <path class="facet-dark" d="M111 237L176 270 208 280 230 267 218 249 152 233Z"/>
+    <path class="head-plate" d="M154 230L200 203 227 218 227 242 200 257Z"/>
+    <path class="face-line" d="M167 230L205 230M211 207L218 217M211 253L218 243"/>
+    <g class="eye"><path class="eye-rim" d="M169 198L177 190 188 190 191 195 181 203 173 203Z"/><ellipse class="iris" cx="180" cy="197" rx="4.7" ry="3.5" transform="rotate(-25 180 197)"/><circle class="pupil" cx="179.5" cy="197" r="2.2"/></g>
+    <g class="eye" transform="translate(0 460) scale(1 -1)"><path class="eye-rim" d="M169 198L177 190 188 190 191 195 181 203 173 203Z"/><ellipse class="iris" cx="180" cy="197" rx="4.7" ry="3.5" transform="rotate(-25 180 197)"/><circle class="pupil" cx="179.5" cy="197" r="2.2"/></g>
+    <g class="nostrils"><circle cx="123" cy="222" r="1.5"/><circle cx="123" cy="238" r="1.5"/></g>
+    <g class="texture face-scales scales-mark"><path d="m143 210 3-2 3 2m8-8 3-2 3 2m-20 48 3 2 3-2m8 8 3 2 3-2m46-70 3-2 3 2m-6 80 3 2 3-2"/></g>
+  </svg>

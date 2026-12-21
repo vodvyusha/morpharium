@@ -1,0 +1,37 @@
+{
+  "catalog_version": "0.2.0",
+  "parents": {
+    "a": {
+      "genotype": {
+        "hypo": [
+          "H",
+          "h"
+        ],
+        "trans": [
+          "T",
+          "T"
+        ],
+        "scalation": [
+          "S",
+          "S"
+        ]
+      }
+    },
+    "b": {
+      "genotype": {
+        "hypo": [
+          "H",
+          "h"
+        ],
+        "trans": [
+          "T",
+          "T"
+        ],
+        "scalation": [
+          "S",
+          "S"
+        ]
+      }
+    }
+  }
+}

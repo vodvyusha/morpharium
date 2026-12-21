@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "UNSUPPORTED_MORPH",
+    "message": "Zero пока недоступен в расчёте.",
+    "fields": [
+      {
+        "path": "parents.a.genotype.zero",
+        "message": "Локус не входит в модель mvp-1."
+      }
+    ]
+  }
+}

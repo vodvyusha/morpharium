@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "INVALID_GENOTYPE",
+    "message": "Укажите две допустимые аллели локуса hypo.",
+    "fields": [
+      {
+        "path": "parents.a.genotype.hypo",
+        "message": "Неизвестный генотип не поддерживается."
+      }
+    ]
+  }
+}

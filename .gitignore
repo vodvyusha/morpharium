@@ -1,0 +1,52 @@
+# Local workspace and design sources
+/.ai/
+/AGENTS.md
+/.agents/
+/.codex/
+/.claude/
+/design/
+/docs/backlog.md
+/docs/decisions.md
+/docs/frontend-plan.md
+/docs/product.md
+/releases/
+*.zip
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+.npmrc
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# JavaScript, builds and tests
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

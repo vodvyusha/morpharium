@@ -1,0 +1,322 @@
+{
+  "catalog_version": "0.2.0",
+  "model_version": "mvp-1",
+  "reviewed_at": "2026-10-23",
+  "species": "Pogona vitticeps",
+  "modelAssumptions": {
+    "scope": "Учебные сценарии, не диагностика генотипа или рекомендация разведения",
+    "alleleNotation": "Условные обозначения приложения; не номенклатура причинных вариантов",
+    "independentAssortment": {
+      "status": "explicit_model_assumption",
+      "note": "Совместные вероятности требуют допущения независимого наследования; карта сцепления выбранных коммерческих признаков не подтверждена этим каталогом"
+    },
+    "unknownGenotypePolicy": "no_probability_for_unknown_locus",
+    "probabilityUnit": "per_offspring",
+    "clutchCountPrediction": false,
+    "colorInheritancePrediction": false,
+    "sexPrediction": false,
+    "healthProbabilityPrediction": false
+  },
+  "collection": [
+    {
+      "id": "hypo",
+      "locusId": "hypo",
+      "title": "Hypo",
+      "description": "Когти светлые, тёмный узор слабее. Оттенок у каждой агамы свой.",
+      "source_id": "herebdragons_mutations",
+      "sourceLabel": "Описание заводчиков"
+    },
+    {
+      "id": "trans",
+      "locusId": "trans",
+      "title": "Trans (Translucent)",
+      "description": "У молодых агам живот может отливать голубым. Глаза бывают тёмными, но не всегда полностью чёрными.",
+      "source_id": "herebdragons_mutations",
+      "sourceLabel": "Описание заводчиков"
+    },
+    {
+      "id": "leatherback",
+      "locusId": "scalation",
+      "title": "Leatherback",
+      "description": "На спине бугорки менее заметны. На бороде и по бокам остаются шипы. У разных линий признак может наследоваться по-разному.",
+      "source_id": "dachiu_scalation",
+      "sourceLabel": "Наблюдения заводчиков"
+    },
+    {
+      "id": "silkback",
+      "locusId": "scalation",
+      "title": "Silkback",
+      "description": "У таких агам почти нет чешуи. В исследовании они теряли воду быстрее агам с обычной чешуёй.",
+      "source_id": "sakich_tattersall_2021",
+      "sourceLabel": "Исследование потери воды"
+    }
+  ],
+  "glossary": {
+    "morph": {
+      "term": "Морфа",
+      "definition": "Вариант внешнего вида внутри одного вида. У агам могут отличаться, например, рисунок и чешуя."
+    },
+    "phenotype": {
+      "term": "Фенотип",
+      "definition": "Признаки, которые можно наблюдать, например цвет когтей."
+    },
+    "genotype": {
+      "term": "Генотип",
+      "definition": "Здесь это пары аллелей для Hypo, Trans и чешуи."
+    },
+    "locus": {
+      "term": "Локус",
+      "definition": "Участок генома. В расчёте для каждого локуса задают одну пару букв."
+    },
+    "allele": {
+      "term": "Аллель",
+      "definition": "Один из вариантов в данном локусе. В паре H/h одна буква от каждого родителя."
+    },
+    "carrier": {
+      "term": "Носитель",
+      "definition": "У носителя H/h признак Hypo не проявляется, но он может передать h потомству."
+    },
+    "recessive": {
+      "term": "Рецессивный признак",
+      "definition": "Для проявления Hypo детёнышу нужно получить h от обоих родителей."
+    },
+    "incompleteDominance": {
+      "term": "Неполное доминирование",
+      "definition": "В этой модели при S/S чешуя обычная, при S/s выражена слабее, а при s/s почти отсутствует."
+    }
+  },
+  "scalationComparison": {
+    "url": "/api/v1/catalog/scalation.jpg",
+    "alt": "Две бородатые агамы со спины. Слева обычная чешуя (WT), справа чешуя отсутствует (Sca).",
+    "source_id": "di_poi_milinkovitch_2016",
+    "credit": "© Di-Poï & Milinkovitch (2016), Fig. 3A, фрагмент, CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 396,
+      "height": 182
+    }
+  },
+  "loci": [
+    {
+      "id": "scalation",
+      "displayName": "Чешуя: standard / Leatherback / Silkback",
+      "category": "scalation_model",
+      "inheritanceModel": "incomplete_dominant",
+      "locusId": "scalation",
+      "genotypeOptions": [
+        {"id": "standard", "label": "Обычная чешуя в выбранной модели", "alleles": ["S", "S"], "phenotypeId": "standard"},
+        {"id": "leatherback", "label": "Leatherback: модель неполного доминирования", "alleles": ["S", "s"], "phenotypeId": "leatherback"},
+        {"id": "silkback", "label": "Silkback", "alleles": ["s", "s"], "phenotypeId": "silkback"},
+        {"id": "unknown", "label": "Генотип / тип линии неизвестен", "alleles": null, "phenotypeId": null}
+      ],
+      "visualEffects": {
+        "standard": ["show_standard_dorsal_scales", "show_beard_head_lateral_spines"],
+        "leatherback": ["reduce_dorsal_tubercles", "retain_beard_head_lateral_spines"],
+        "silkback": ["hide_scale_texture", "hide_spines", "show_welfare_notice"]
+      },
+      "evidenceLevel": {
+        "scalelessEdaMutation": "peer_reviewed_molecular_evidence",
+        "commercialLeatherbackMapping": "published_model_and_breeder_reports_not_all_lines_genotyped"
+      },
+      "sources": ["di_poi_milinkovitch_2016", "sakich_tattersall_2021", "salomies_2021", "dachiu_scalation"],
+      "calculatorStatus": "mvp",
+      "caveats": [
+        "Название Leatherback может охватывать разные варианты наследования; модель применима только к явно выбранному неполно-доминантному варианту",
+        "S/s × S/s даёт в этой модели 25% Silkback на каждого потомка",
+        "Повышенная потеря воды у животных с уменьшенной чешуёй подтверждена экспериментом; не вычислять индивидуальный риск болезни",
+        "Условные S/s не совпадают с обозначением мутантного Sca в научных публикациях"
+      ]
+    },
+    {
+      "id": "hypo",
+      "displayName": "Hypomelanistic / Hypo",
+      "category": "pigmentation_model",
+      "inheritanceModel": "recessive",
+      "locusId": "hypo",
+      "genotypeOptions": [
+        {"id": "non_carrier", "label": "Не носитель Hypo — задано для сценария", "alleles": ["H", "H"], "phenotypeId": "normal"},
+        {"id": "het", "label": "Het Hypo: носитель", "alleles": ["H", "h"], "phenotypeId": "normal"},
+        {"id": "visual", "label": "Visual Hypo", "alleles": ["h", "h"], "phenotypeId": "hypo"},
+        {"id": "unknown", "label": "Неизвестно", "alleles": null, "phenotypeId": null}
+      ],
+      "visualEffects": {"hypo": ["reduce_dark_pattern_contrast", "use_clear_claws"], "normal": []},
+      "evidenceLevel": "breeder_reported_inheritance_not_molecularly_verified_here",
+      "sources": ["reptile_cymru", "herebdragons_mutations"],
+      "calculatorStatus": "mvp",
+      "caveats": ["Светлый цвет сам по себе не устанавливает генотип", "Не гарантирует точный оттенок или интенсивность красного", "Причинный вариант и сцепление не установлены этим каталогом"]
+    },
+    {
+      "id": "trans",
+      "displayName": "Translucent / Trans",
+      "category": "pigmentation_model",
+      "inheritanceModel": "recessive",
+      "locusId": "trans",
+      "genotypeOptions": [
+        {"id": "non_carrier", "label": "Не носитель Trans — задано для сценария", "alleles": ["T", "T"], "phenotypeId": "normal"},
+        {"id": "het", "label": "Het Trans: носитель", "alleles": ["T", "t"], "phenotypeId": "normal"},
+        {"id": "visual", "label": "Visual Trans", "alleles": ["t", "t"], "phenotypeId": "trans"},
+        {"id": "unknown", "label": "Неизвестно", "alleles": null, "phenotypeId": null}
+      ],
+      "visualEffects": {"trans": ["illustrative_dark_eyes", "subtle_juvenile_blue_belly"], "normal": []},
+      "evidenceLevel": "breeder_reported_inheritance_not_molecularly_verified_here",
+      "sources": ["reptile_cymru", "herebdragons_mutations"],
+      "calculatorStatus": "mvp",
+      "caveats": ["Выраженность зависит от возраста и конкретного животного", "У Trans не всегда полностью чёрные глаза", "Иллюстрация не служит визуальным тестом генотипа"]
+    },
+    {
+      "id": "zero",
+      "displayName": "Zero",
+      "category": "pattern_and_pigmentation_model",
+      "inheritanceModel": "breeder_reported_recessive",
+      "locusId": "zero",
+      "genotypeOptions": [
+        {"id": "non_carrier", "label": "Не носитель Zero — задано для сценария", "alleles": ["Z", "Z"], "phenotypeId": "non_zero"},
+        {"id": "het", "label": "Het Zero", "alleles": ["Z", "z"], "phenotypeId": "non_zero"},
+        {"id": "visual", "label": "Visual Zero", "alleles": ["z", "z"], "phenotypeId": "zero"},
+        {"id": "unknown", "label": "Неизвестно", "alleles": null, "phenotypeId": null}
+      ],
+      "visualEffects": {"zero": ["hide_ordinary_pattern", "use_muted_silver_gray_palette"], "non_zero": []},
+      "evidenceLevel": "breeder_reported_inheritance_not_molecularly_verified_here",
+      "sources": ["herebdragons_mutations", "hellenic_dragons"],
+      "calculatorStatus": "deferred",
+      "caveats": ["Отложено до следующего этапа после MVP", "Бледный цвет не доказывает Zero", "Не устанавливать независимость от Witblits по одному названию"]
+    },
+    {
+      "id": "witblits",
+      "displayName": "Witblits",
+      "category": "pattern_model",
+      "inheritanceModel": "breeder_reported_recessive",
+      "locusId": "witblits",
+      "genotypeOptions": [
+        {"id": "non_carrier", "label": "Не носитель Witblits — задано для сценария", "alleles": ["W", "W"], "phenotypeId": "non_witblits"},
+        {"id": "het", "label": "Het Witblits", "alleles": ["W", "w"], "phenotypeId": "non_witblits"},
+        {"id": "visual", "label": "Visual Witblits", "alleles": ["w", "w"], "phenotypeId": "witblits"},
+        {"id": "unknown", "label": "Неизвестно", "alleles": null, "phenotypeId": null}
+      ],
+      "visualEffects": {"witblits": ["hide_ordinary_pattern", "use_muted_warm_palette"], "non_witblits": []},
+      "evidenceLevel": "breeder_reported_inheritance_not_molecularly_verified_here",
+      "sources": ["herebdragons_mutations", "hellenic_dragons"],
+      "calculatorStatus": "deferred",
+      "caveats": ["Отложено до следующего этапа после MVP", "Граница внешнего вида Zero/Witblits по фотографии ненадёжна", "Wero — название сочетания в практике заводчиков; отдельный локус не создавать"]
+    }
+  ],
+  "appearance_options": [
+    {
+      "id": "classic",
+      "displayName": "Песочный — базовая иллюстрация",
+      "category": "illustrative_palette",
+      "inheritanceModel": "not_calculated",
+      "locusId": null,
+      "genotypeOptions": [],
+      "visualEffects": ["sand_palette", "ordinary_pattern"],
+      "evidenceLevel": "art_direction",
+      "sources": [],
+      "calculatorStatus": "appearance_only",
+      "caveats": ["Не утверждает, что все локусы животного не содержат мутаций"]
+    },
+    {
+      "id": "red",
+      "displayName": "Red — цветовая линия / иллюстрация",
+      "category": "line_bred_color",
+      "inheritanceModel": "not_calculated",
+      "locusId": null,
+      "genotypeOptions": [],
+      "visualEffects": ["red_orange_palette"],
+      "evidenceLevel": "breeder_line_description",
+      "sources": ["hellenic_dragons"],
+      "calculatorStatus": "appearance_only",
+      "caveats": ["Нет менделевских процентов для этого переключателя", "HEX-цвет — дизайнерское решение, не прогноз точной окраски потомства"]
+    },
+    {
+      "id": "citrus",
+      "displayName": "Citrus — цветовая линия / иллюстрация",
+      "category": "line_bred_color",
+      "inheritanceModel": "not_calculated",
+      "locusId": null,
+      "genotypeOptions": [],
+      "visualEffects": ["yellow_orange_palette"],
+      "evidenceLevel": "breeder_line_description",
+      "sources": ["hellenic_dragons"],
+      "calculatorStatus": "appearance_only",
+      "caveats": ["Нет менделевских процентов для этого переключателя"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "di_poi_milinkovitch_2016",
+      "title": "The anatomical placode in reptile scale morphogenesis indicates shared ancestry among skin appendages in amniotes",
+      "authors": "Nicolas Di-Poï; Michel C. Milinkovitch",
+      "year": 2016,
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.1126/sciadv.1600708",
+      "openAccessUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5392058/",
+      "supports": ["EDA-associated scaleless phenotype in studied animals", "developmental and molecular evidence"],
+      "limitations": "Не тестирует все коммерческие Leatherback-линии или цветовые морфы",
+      "licenseNote": "CC BY 4.0 для статьи; проверять отдельные подписи и атрибуцию перед использованием фигур"
+    },
+    {
+      "id": "sakich_tattersall_2021",
+      "title": "Bearded dragons (Pogona vitticeps) with reduced scalation lose water faster but do not have substantially different thermal preferences",
+      "authors": "Nicholas B. Sakich; Glenn J. Tattersall",
+      "year": 2021,
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.1242/jeb.234427",
+      "supports": ["measured water-loss differences", "published standard/leatherback/silkback model"],
+      "limitations": "Физиологический эксперимент, не генетическая верификация всех торговых линий",
+      "licenseNote": "Не считать ссылку разрешением на повторное использование изображений"
+    },
+    {
+      "id": "salomies_2021",
+      "title": "The developmental origins of heterodonty and acrodonty as revealed by reptile dentitions",
+      "authors": "Lotta Salomies; Julia Eymann; Joni Ollonen; Imran Khan; Nicolas Di-Poï",
+      "year": 2021,
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.1126/sciadv.abj7912",
+      "supports": ["EDA-mutant dental development"],
+      "limitations": "Не источник индивидуальных прогнозов здоровья или коммерческих цветовых морф",
+      "licenseNote": "Проверить лицензию и подписи при повторном использовании материалов"
+    },
+    {
+      "id": "dachiu_scalation",
+      "title": "Leatherbacks / Silkbacks",
+      "authors": "Dachiu Bearded Dragons",
+      "type": "breeder_first_person_report",
+      "url": "https://www.dachiubeardeddragons.com/dragoncare/silkback.html",
+      "supports": ["reported Italian-line crosses", "ambiguity of Leatherback trade name"],
+      "limitations": "Практический отчёт без опубликованного молекулярного теста; сведения об уходе не переносить в продукт",
+      "licenseNote": "Изображения и тексты не включены; разрешение на использование не получено"
+    },
+    {
+      "id": "herebdragons_mutations",
+      "title": "A Guide to Bearded Dragon Mutations and Genetic Traits",
+      "authors": "HereBDragons",
+      "type": "breeder_practice_reference",
+      "url": "https://www.herebdragons.com/bearded-dragon-mutations/",
+      "supports": ["reported inheritance", "variable visual expression", "Wero as combination"],
+      "limitations": "Не рецензируемая молекулярная генетика; не все утверждения страницы приняты в каталог",
+      "licenseNote": "Изображения и тексты не включены; разрешение на использование не получено"
+    },
+    {
+      "id": "reptile_cymru",
+      "title": "Bearded Dragon Care Guide — morph sections",
+      "authors": "Reptile Cymru",
+      "type": "breeder_practice_reference",
+      "url": "https://www.reptilecymru.co.uk/bearded-dragon-care-guide/",
+      "supports": ["Hypo and Trans reported recessive inheritance", "age and eye-expression variation"],
+      "limitations": "Практический источник; не все рекомендации страницы входят в модель",
+      "licenseNote": "Изображения и тексты не включены; разрешение на использование не получено"
+    },
+    {
+      "id": "hellenic_dragons",
+      "title": "Colorazioni Genetica e Morph delle pogona",
+      "authors": "Hellenic Dragons",
+      "type": "breeder_practice_reference",
+      "url": "https://hellenicdragons.com/allevamento-drago-barbuto/colorazioni-genetica-e-morph-delle-pogona/",
+      "supports": ["reported Zero and Witblits recessive inheritance", "distinction between color lines and mutation labels"],
+      "limitations": "Термины и отдельные исторические утверждения требуют проверки; каталог не принимает страницу целиком",
+      "licenseNote": "Изображения и тексты не включены; разрешение на использование не получено"
+    }
+  ]
+}

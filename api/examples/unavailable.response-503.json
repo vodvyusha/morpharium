@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "SERVICE_UNAVAILABLE",
+    "message": "Каталог временно недоступен. Попробуйте ещё раз.",
+    "fields": []
+  }
+}

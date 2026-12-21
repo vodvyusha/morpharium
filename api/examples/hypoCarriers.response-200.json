@@ -1,0 +1,97 @@
+{
+  "catalog_version": "0.2.0",
+  "model_version": "mvp-1",
+  "assumptions": [
+    "INDEPENDENT_ASSORTMENT",
+    "MENDELIAN_MODEL",
+    "ILLUSTRATIVE_APPEARANCE"
+  ],
+  "loci": {
+    "hypo": [
+      {
+        "genotype": [
+          "H",
+          "H"
+        ],
+        "phenotype": "normal",
+        "probability": {
+          "numerator": 1,
+          "denominator": 4
+        }
+      },
+      {
+        "genotype": [
+          "H",
+          "h"
+        ],
+        "phenotype": "normal",
+        "probability": {
+          "numerator": 1,
+          "denominator": 2
+        }
+      },
+      {
+        "genotype": [
+          "h",
+          "h"
+        ],
+        "phenotype": "hypo",
+        "probability": {
+          "numerator": 1,
+          "denominator": 4
+        }
+      }
+    ],
+    "trans": [
+      {
+        "genotype": [
+          "T",
+          "T"
+        ],
+        "phenotype": "normal",
+        "probability": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      }
+    ],
+    "scalation": [
+      {
+        "genotype": [
+          "S",
+          "S"
+        ],
+        "phenotype": "standard",
+        "probability": {
+          "numerator": 1,
+          "denominator": 1
+        }
+      }
+    ]
+  },
+  "phenotypes": [
+    {
+      "phenotype": {
+        "hypo": "normal",
+        "trans": "normal",
+        "scalation": "standard"
+      },
+      "probability": {
+        "numerator": 3,
+        "denominator": 4
+      }
+    },
+    {
+      "phenotype": {
+        "hypo": "hypo",
+        "trans": "normal",
+        "scalation": "standard"
+      },
+      "probability": {
+        "numerator": 1,
+        "denominator": 4
+      }
+    }
+  ],
+  "warnings": []
+}

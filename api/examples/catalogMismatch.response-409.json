@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "CATALOG_VERSION_MISMATCH",
+    "message": "Обновите каталог и проверьте выбранные генотипы.",
+    "fields": []
+  }
+}

@@ -1,0 +1,609 @@
+openapi: 3.1.1
+info:
+  title: Morpharium API
+  version: 0.2.0
+  summary: Учебный визуальный конструктор бородатых агам и модель наследования.
+  description: |
+    Первый этап посвящён только Pogona vitticeps. В будущем возможна поддержка других видов ящериц.
+    Доступны health, каталог и снимки чешуи. Операции с x-stage: planned описывают будущий API.
+    H/h, T/t и S/s — условные символы модели приложения, не молекулярные идентификаторы.
+    scalation обозначает только classic incomplete-dominant модель leatherback/silkback.
+    Совместное распределение рассчитано при явном допущении независимого наследования.
+    Неизвестные генотипы и неподдержанные морфы не заменяются обычными гомозиготами.
+    Окраска и рисунок из конструктора не используются для прогноза наследования.
+servers:
+  - url: /
+    description: Тот же origin; в разработке /api проксируется Vite на backend.
+tags:
+  - name: system
+  - name: catalog
+  - name: genetics
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      tags: [system]
+      summary: Доступность процесса HTTP.
+      responses:
+        '200':
+          description: Процесс отвечает. Доступность каталога и расчёта не проверяется.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+  /api/v1/catalog:
+    get:
+      operationId: getCatalog
+      tags: [catalog]
+      summary: Коллекция морф, подсказки, локусы, декоративные варианты и источники.
+      description: |
+        Часть каталога имеет calculatorStatus=deferred и доступна только для изучения.
+        genotypeOptions с alleles=null — пункт «неизвестно» в форме, а не допустимый вход расчёта.
+        Для разработки используйте data/morph-catalog.seed.json как полный пример ответа.
+      responses:
+        '200':
+          description: Текущая версия каталога.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/catalog/scalation.jpg:
+    get:
+      operationId: getScalationImage
+      tags: [catalog]
+      summary: Рисунок 3 целиком. Для сравнения показать область scalationComparison.crop.
+      responses:
+        '200':
+          description: Исходный рисунок из статьи Di-Poï и Milinkovitch (2016).
+          content:
+            image/jpeg: {}
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/crosses:
+    post:
+      operationId: calculateCross
+      x-stage: planned
+      tags: [genetics]
+      summary: Точное распределение модельных генотипов и видимых фенотипов.
+      description: |
+        Не сохраняет состояние и не создаёт серверный ресурс.
+        Все три локуса родителей указываются явно. Порядок аллелей нормализуется;
+        H/h и h/H эквивалентны. Регистр важен. Модель scalation допустима только
+        для classic incomplete-dominant линии; неизвестная линия не поддерживается.
+        В ответе только ненулевые исходы. Вероятности — сокращённые положительные дроби.
+        Сумма по каждому локусу и сумма итоговых фенотипов равны 1.
+        Порядок локусных генотипов: wild homozygote, heterozygote, variant homozygote.
+        Фенотипы сортируются по убыванию вероятности, затем по кортежу
+        (hypo, trans, scalation) лексикографически для стабильности ответа.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrossRequest'
+            examples:
+              hypoCarriers:
+                summary: Два носителя Hypo; остальные локусы явно обычные.
+                value:
+                  catalog_version: 0.2.0
+                  parents:
+                    a:
+                      genotype:
+                        hypo: [H, h]
+                        trans: [T, T]
+                        scalation: [S, S]
+                    b:
+                      genotype:
+                        hypo: [H, h]
+                        trans: [T, T]
+                        scalation: [S, S]
+              classicLeatherbacks:
+                summary: Два leatherback в выбранной classic модели.
+                value:
+                  catalog_version: 0.2.0
+                  parents:
+                    a:
+                      genotype:
+                        hypo: [H, H]
+                        trans: [T, T]
+                        scalation: [S, s]
+                    b:
+                      genotype:
+                        hypo: [H, H]
+                        trans: [T, T]
+                        scalation: [S, s]
+      responses:
+        '200':
+          description: |
+            Распределения по локусам и совместным видимым фенотипам в рамках модели.
+            Носительство не теряется в loci, даже когда фенотипы объединены.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CrossResponse'
+              examples:
+                hypoCarriers:
+                  summary: H/h × H/h даёт 25% визуальных Hypo.
+                  value:
+                    catalog_version: 0.2.0
+                    model_version: mvp-1
+                    assumptions:
+                      - INDEPENDENT_ASSORTMENT
+                      - MENDELIAN_MODEL
+                      - ILLUSTRATIVE_APPEARANCE
+                    loci:
+                      hypo:
+                        - genotype: [H, H]
+                          phenotype: normal
+                          probability: {numerator: 1, denominator: 4}
+                        - genotype: [H, h]
+                          phenotype: normal
+                          probability: {numerator: 1, denominator: 2}
+                        - genotype: [h, h]
+                          phenotype: hypo
+                          probability: {numerator: 1, denominator: 4}
+                      trans:
+                        - genotype: [T, T]
+                          phenotype: normal
+                          probability: {numerator: 1, denominator: 1}
+                      scalation:
+                        - genotype: [S, S]
+                          phenotype: standard
+                          probability: {numerator: 1, denominator: 1}
+                    phenotypes:
+                      - phenotype: {hypo: normal, trans: normal, scalation: standard}
+                        probability: {numerator: 3, denominator: 4}
+                      - phenotype: {hypo: hypo, trans: normal, scalation: standard}
+                        probability: {numerator: 1, denominator: 4}
+                    warnings: []
+                classicLeatherbacks:
+                  summary: S/s × S/s; Silkback-предупреждение обязательно.
+                  value:
+                    catalog_version: 0.2.0
+                    model_version: mvp-1
+                    assumptions:
+                      - INDEPENDENT_ASSORTMENT
+                      - MENDELIAN_MODEL
+                      - ILLUSTRATIVE_APPEARANCE
+                    loci:
+                      hypo:
+                        - genotype: [H, H]
+                          phenotype: normal
+                          probability: {numerator: 1, denominator: 1}
+                      trans:
+                        - genotype: [T, T]
+                          phenotype: normal
+                          probability: {numerator: 1, denominator: 1}
+                      scalation:
+                        - genotype: [S, S]
+                          phenotype: standard
+                          probability: {numerator: 1, denominator: 4}
+                        - genotype: [S, s]
+                          phenotype: leatherback
+                          probability: {numerator: 1, denominator: 2}
+                        - genotype: [s, s]
+                          phenotype: silkback
+                          probability: {numerator: 1, denominator: 4}
+                    phenotypes:
+                      - phenotype: {hypo: normal, trans: normal, scalation: leatherback}
+                        probability: {numerator: 1, denominator: 2}
+                      - phenotype: {hypo: normal, trans: normal, scalation: silkback}
+                        probability: {numerator: 1, denominator: 4}
+                      - phenotype: {hypo: normal, trans: normal, scalation: standard}
+                        probability: {numerator: 1, denominator: 4}
+                    warnings:
+                      - code: SILKBACK_POSSIBLE
+                        severity: welfare
+                        message: У Silkback практически отсутствует чешуя. В исследовании отмечена повышенная потеря воды.
+                        source_id: sakich_tattersall_2021
+                        probability: {numerator: 1, denominator: 4}
+        '409':
+          description: Версия каталога запроса отличается от версии, загруженной сервером.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: CATALOG_VERSION_MISMATCH
+                  message: Обновите каталог и проверьте выбранные генотипы.
+                  fields: []
+        '422':
+          description: |
+            Некорректный JSON, неизвестный генотип, пропущенный локус, неверная аллель
+            или неподдержанное поле. Один формат для проверки структуры и доменных ошибок.
+            Стандартный FastAPI detail должен быть преобразован обработчиком исключений.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                unknownGenotype:
+                  value:
+                    error:
+                      code: INVALID_GENOTYPE
+                      message: Укажите две допустимые аллели локуса hypo.
+                      fields:
+                        - path: parents.a.genotype.hypo
+                          message: Неизвестный генотип не поддерживается.
+                unsupportedMorph:
+                  value:
+                    error:
+                      code: UNSUPPORTED_MORPH
+                      message: Zero пока недоступен в расчёте.
+                      fields:
+                        - path: parents.a.genotype.zero
+                          message: Локус не входит в модель mvp-1.
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  responses:
+    Unavailable:
+      description: Сервер временно не готов; например, каталог не загружен или не прошёл проверку.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: SERVICE_UNAVAILABLE
+              message: Каталог временно недоступен. Попробуйте ещё раз.
+              fields: []
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: {type: string, const: ok}
+    Catalog:
+      type: object
+      description: |
+        Редакционный каталог расширяем; схема расчёта остаётся строгой.
+        Все ссылки sources у записей должны разрешаться в верхнеуровневом sources.
+        Наличие локуса в каталоге не означает его доступность для расчёта.
+      additionalProperties: true
+      required: [catalog_version, model_version, species, modelAssumptions, loci, appearance_options, sources, collection, glossary, scalationComparison]
+      properties:
+        catalog_version: {type: string, minLength: 1, examples: [0.2.0]}
+        model_version: {type: string, minLength: 1, examples: [mvp-1]}
+        species:
+          description: Научное название либо расширенная редакционная карточка вида.
+          oneOf:
+            - {type: string}
+            - {type: object, additionalProperties: true}
+        collection:
+          type: array
+          minItems: 1
+          description: Карточки с указанием локуса и источника. Внешность не задаёт генотип.
+          items:
+            type: object
+            required: [id, locusId, title, description, source_id, sourceLabel]
+            properties:
+              id: {type: string}
+              locusId: {type: string}
+              title: {type: string}
+              description: {type: string}
+              source_id: {type: string}
+              sourceLabel: {type: string}
+        glossary:
+          type: object
+          additionalProperties:
+            type: object
+            required: [term, definition]
+            properties:
+              term: {type: string}
+              definition: {type: string}
+        scalationComparison:
+          type: object
+          required: [url, alt, source_id, credit, licenseUrl, crop]
+          properties:
+            url: {type: string, format: uri-reference}
+            alt: {type: string}
+            source_id: {type: string}
+            credit: {type: string}
+            licenseUrl: {type: string, format: uri}
+            crop:
+              type: object
+              description: Видимая область в пикселях от верхнего левого угла исходного рисунка.
+              required: [x, y, width, height]
+              properties:
+                x: {type: integer, minimum: 0}
+                y: {type: integer, minimum: 0}
+                width: {type: integer, minimum: 1}
+                height: {type: integer, minimum: 1}
+        modelAssumptions:
+          type: object
+          additionalProperties: true
+          description: Область модели, независимость локусов и политика неизвестных генотипов.
+        loci:
+          type: array
+          minItems: 1
+          items: {$ref: '#/components/schemas/CatalogLocus'}
+        appearance_options:
+          type: array
+          description: Художественные варианты; не дают вероятностного прогноза наследования.
+          items:
+            type: object
+            additionalProperties: true
+            required: [id]
+            properties:
+              id: {type: string}
+              displayName: {type: string}
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            required: [id, url, title, type, supports, limitations]
+            properties:
+              id: {type: string}
+              url: {type: string, format: uri}
+              title: {type: string}
+              type: {type: string}
+              supports: {type: array, items: {type: string}}
+              limitations: {type: string}
+    CatalogLocus:
+      type: object
+      additionalProperties: true
+      required: [id, displayName, inheritanceModel, genotypeOptions, calculatorStatus, evidenceLevel, sources, caveats]
+      properties:
+        id: {type: string}
+        displayName: {type: string}
+        category: {type: string}
+        inheritanceModel: {type: string}
+        locusId: {type: [string, 'null']}
+        calculatorStatus:
+          type: string
+          description: mvp — доступно в расчёте; deferred — только справочная карточка.
+          enum: [mvp, deferred]
+        genotypeOptions:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            required: [id, label, alleles, phenotypeId]
+            properties:
+              id: {type: string}
+              label: {type: string}
+              phenotypeId: {type: [string, 'null']}
+              alleles:
+                type: [array, 'null']
+                description: null — неизвестно; такое значение запрещено в POST crosses.
+                minItems: 2
+                maxItems: 2
+                items: {type: string}
+        visualEffects:
+          description: Редакционные параметры условного SVG, а не прогноз точной внешности.
+          oneOf:
+            - {type: object, additionalProperties: true}
+            - {type: array, items: {}}
+            - {type: string}
+        evidenceLevel:
+          oneOf:
+            - {type: string}
+            - {type: object, additionalProperties: true}
+        sources:
+          type: array
+          minItems: 1
+          items: {type: string}
+        caveats:
+          oneOf:
+            - {type: string}
+            - {type: array, items: {type: string}}
+    CrossRequest:
+      type: object
+      additionalProperties: false
+      required: [catalog_version, parents]
+      properties:
+        catalog_version:
+          type: string
+          minLength: 1
+          description: Версия, которую клиент получил из GET catalog.
+        parents:
+          type: object
+          additionalProperties: false
+          required: [a, b]
+          properties:
+            a: {$ref: '#/components/schemas/Parent'}
+            b: {$ref: '#/components/schemas/Parent'}
+    Parent:
+      type: object
+      additionalProperties: false
+      required: [genotype]
+      properties:
+        genotype: {$ref: '#/components/schemas/Genotype'}
+    Genotype:
+      type: object
+      additionalProperties: false
+      required: [hypo, trans, scalation]
+      properties:
+        hypo: {$ref: '#/components/schemas/HypoPair'}
+        trans: {$ref: '#/components/schemas/TransPair'}
+        scalation: {$ref: '#/components/schemas/ScalationPair'}
+    HypoPair:
+      type: array
+      description: Две модельные аллели Hypo; в ответе H предшествует h.
+      minItems: 2
+      maxItems: 2
+      items: {type: string, enum: [H, h]}
+      examples: [[H, H], [H, h], [h, h]]
+    TransPair:
+      type: array
+      description: Две модельные аллели Trans; в ответе T предшествует t.
+      minItems: 2
+      maxItems: 2
+      items: {type: string, enum: [T, t]}
+      examples: [[T, T], [T, t], [t, t]]
+    ScalationPair:
+      type: array
+      description: |
+        Classic incomplete-dominant модель: S/S standard, S/s leatherback, s/s silkback.
+        Иные и неизвестные линии leatherback не кодировать этой парой.
+        В ответе S предшествует s.
+      minItems: 2
+      maxItems: 2
+      items: {type: string, enum: [S, s]}
+      examples: [[S, S], [S, s], [s, s]]
+    Probability:
+      type: object
+      additionalProperties: false
+      required: [numerator, denominator]
+      description: |
+        Точная сокращённая дробь. 0 < numerator <= denominator; НОД равен 1.
+        Ограничения между двумя полями проверяются реализацией, не только JSON Schema.
+        Нулевые исходы в ответ не включаются.
+      properties:
+        numerator: {type: integer, minimum: 1}
+        denominator: {type: integer, minimum: 1}
+      examples: [{numerator: 1, denominator: 4}]
+    HypoOutcome:
+      type: object
+      additionalProperties: false
+      required: [genotype, phenotype, probability]
+      properties:
+        genotype: {$ref: '#/components/schemas/HypoPair'}
+        phenotype: {type: string, enum: [normal, hypo]}
+        probability: {$ref: '#/components/schemas/Probability'}
+    TransOutcome:
+      type: object
+      additionalProperties: false
+      required: [genotype, phenotype, probability]
+      properties:
+        genotype: {$ref: '#/components/schemas/TransPair'}
+        phenotype: {type: string, enum: [normal, trans]}
+        probability: {$ref: '#/components/schemas/Probability'}
+    ScalationOutcome:
+      type: object
+      additionalProperties: false
+      required: [genotype, phenotype, probability]
+      properties:
+        genotype: {$ref: '#/components/schemas/ScalationPair'}
+        phenotype: {type: string, enum: [standard, leatherback, silkback]}
+        probability: {$ref: '#/components/schemas/Probability'}
+    Phenotype:
+      type: object
+      additionalProperties: false
+      required: [hypo, trans, scalation]
+      properties:
+        hypo: {type: string, enum: [normal, hypo]}
+        trans: {type: string, enum: [normal, trans]}
+        scalation: {type: string, enum: [standard, leatherback, silkback]}
+    PhenotypeOutcome:
+      type: object
+      additionalProperties: false
+      required: [phenotype, probability]
+      properties:
+        phenotype: {$ref: '#/components/schemas/Phenotype'}
+        probability: {$ref: '#/components/schemas/Probability'}
+    CrossResponse:
+      type: object
+      additionalProperties: false
+      required: [catalog_version, model_version, assumptions, loci, phenotypes, warnings]
+      properties:
+        catalog_version: {type: string, minLength: 1}
+        model_version: {type: string, const: mvp-1}
+        assumptions:
+          type: array
+          minItems: 3
+          maxItems: 3
+          uniqueItems: true
+          description: |
+            Все три кода обязательны. INDEPENDENT_ASSORTMENT — допущение модели,
+            MENDELIAN_MODEL — расчёт при известных генотипах без оценки жизнеспособности,
+            ILLUSTRATIVE_APPEARANCE — SVG не предсказывает точную внешность.
+          items:
+            type: string
+            enum: [INDEPENDENT_ASSORTMENT, MENDELIAN_MODEL, ILLUSTRATIVE_APPEARANCE]
+        loci:
+          type: object
+          additionalProperties: false
+          required: [hypo, trans, scalation]
+          properties:
+            hypo:
+              type: array
+              minItems: 1
+              maxItems: 3
+              items: {$ref: '#/components/schemas/HypoOutcome'}
+            trans:
+              type: array
+              minItems: 1
+              maxItems: 3
+              items: {$ref: '#/components/schemas/TransOutcome'}
+            scalation:
+              type: array
+              minItems: 1
+              maxItems: 3
+              items: {$ref: '#/components/schemas/ScalationOutcome'}
+        phenotypes:
+          type: array
+          minItems: 1
+          maxItems: 12
+          description: Совместные видимые фенотипы; носители агрегируются с normal.
+          items: {$ref: '#/components/schemas/PhenotypeOutcome'}
+        warnings:
+          type: array
+          description: |
+            SILKBACK_POSSIBLE обязателен при P(s/s)>0 и содержит эту вероятность.
+            Рядом с пояснением покажите ссылку из sources текущего каталога по source_id.
+            SILKBACK_PARENT обязателен при s/s у любого родителя даже если P(s/s)=0.
+            Правила наличия предупреждений проверяются реализацией и тестами.
+          items: {$ref: '#/components/schemas/WelfareWarning'}
+    WelfareWarning:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [code, severity, message, source_id, probability]
+          properties:
+            code: {type: string, const: SILKBACK_POSSIBLE}
+            source_id: {type: string, minLength: 1}
+            severity: {type: string, const: welfare}
+            message: {type: string, minLength: 1}
+            probability: {$ref: '#/components/schemas/Probability'}
+        - type: object
+          additionalProperties: false
+          required: [code, severity, message, parents]
+          properties:
+            code: {type: string, const: SILKBACK_PARENT}
+            severity: {type: string, const: welfare}
+            message: {type: string, minLength: 1}
+            parents:
+              type: array
+              minItems: 1
+              maxItems: 2
+              uniqueItems: true
+              items: {type: string, enum: [a, b]}
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message, fields]
+          properties:
+            code:
+              type: string
+              enum:
+                - INVALID_REQUEST
+                - INVALID_GENOTYPE
+                - UNSUPPORTED_MORPH
+                - CATALOG_VERSION_MISMATCH
+                - SERVICE_UNAVAILABLE
+            message: {type: string, minLength: 1}
+            fields:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required: [path, message]
+                properties:
+                  path:
+                    type: string
+                    description: Путь от корня JSON через точки; body для ошибки всего тела.
+                  message: {type: string, minLength: 1}

@@ -1,0 +1,7 @@
+fastapi
+pydantic
+uvicorn
+
+# Local contract checks only
+PyYAML
+jsonschema
