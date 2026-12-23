@@ -1,7 +1,45 @@
-/* fonts */
-/* Colors */
-/* Spacing */
-/* Sizes */
-/* Typography */
+@import './reset.css';
+@import './fonts.css';
+@import './variables.css';
 
+body {
+  min-width: 320px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+}
 
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--line-height-tight);
+}
+
+button:enabled {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-selected);
+}
