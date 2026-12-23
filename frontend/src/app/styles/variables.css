@@ -1,0 +1,59 @@
+:root {
+  /* Semantic colors */
+  --color-bg-page: #F5F2E9;
+  --color-bg-card: #FFFDF7;
+  --color-text-primary: #292E27;
+  --color-text-secondary: #626758;
+  --color-border: #DCD9C9;
+  --color-accent: #465D42;
+  --color-bg-selected: #E2E8D8;
+  --color-bg-warning: #F7E4C9;
+  --color-error: #8E412A;
+
+  /* Palette */
+  --color-sand: #EAE5D2;
+  --color-ochre: #DCA765;
+  --color-clay: #B95F42;
+  --color-cream: #F3E5BF;
+  --color-white: #FFFDF5;
+
+  /* Typography */
+  --font-family-main: 'Inter', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 3rem;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+/* Spacing */
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-48: 3rem;
+  --spacing-64: 4rem;
+
+  /* Border radius */
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+
+  /* Border */
+  --border: 1px solid var(--color-border);
+
+  /* Line heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+}
+
