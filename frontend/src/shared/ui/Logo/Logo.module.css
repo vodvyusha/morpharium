@@ -1,0 +1,10 @@
+.logo {
+  display: inline-flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  line-height: 1.3333;
+  text-decoration: none;
+}
