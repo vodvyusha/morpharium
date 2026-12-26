@@ -6,11 +6,14 @@
   --color-text-secondary: #626758; /* было #6C7163 */
   --color-border: #DCD9C9;
   --color-accent: #465D42;
+  --color-accent-hover: #354B34;
+  --color-off-hover: #A5AA9B;
   --color-bg-selected: #E2E8D8;
   --color-bg-warning: #F7E4C9;
   --color-error: #8E412A;
   --color-focus: #225D99;
   --color-disabled: #E5E5DD;
+  --color-off: #B8BCAE;
 
   /* Palette */
   --color-sand: #EAE5D2;

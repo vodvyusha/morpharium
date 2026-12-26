@@ -33,12 +33,12 @@
 }
 
 .primary:not(:disabled):hover {
-  background-color: #354B34;
+  background-color: var(--color-accent-hover);
 }
 
 .secondary:not(:disabled):hover {
   background-color: #DFD3B9;
-  color: #354B34;
+  color: var(--color-accent-hover);
 }
 
 .primary:not(:disabled):active {

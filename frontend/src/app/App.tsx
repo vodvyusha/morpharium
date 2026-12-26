@@ -1,9 +1,13 @@
 import { Button } from '@/shared/ui/Button';
+import {Switch} from '@/shared/ui/Switch';
 
 export default function App() {
   return (
     <>
       <h1>Morpharium</h1>
+
+      <Switch>
+      </Switch>
 
       <Button variant="secondary" size="medium" style={{ width: '434 px' }}>
         Сбросить
