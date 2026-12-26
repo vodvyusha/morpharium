@@ -3,12 +3,14 @@
   --color-bg-page: #F5F2E9;
   --color-bg-card: #FFFDF7;
   --color-text-primary: #292E27;
-  --color-text-secondary: #626758;
+  --color-text-secondary: #626758; /* было #6C7163 */
   --color-border: #DCD9C9;
   --color-accent: #465D42;
   --color-bg-selected: #E2E8D8;
   --color-bg-warning: #F7E4C9;
   --color-error: #8E412A;
+  --color-focus: #225D99;
+  --color-disabled: #E5E5DD;
 
   /* Palette */
   --color-sand: #EAE5D2;
