@@ -1,0 +1,1 @@
+export {OffspringPage} from './ui/OffspringPage';
