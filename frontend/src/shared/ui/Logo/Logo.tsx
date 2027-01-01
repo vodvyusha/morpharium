@@ -1,23 +1,24 @@
 import type { ComponentPropsWithoutRef } from 'react';
+import { Link } from 'react-router';
 import logo from '@/shared/assets/morpharium.svg';
 import styles from './Logo.module.css';
 
-type LogoProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'>;
+type LogoProps = Omit<ComponentPropsWithoutRef<typeof Link>, 'to'>;
 
 export function Logo({
   className = '',
   ...restProps
 }: LogoProps) {
   return (
-    <a
+    <Link
       {...restProps}
       className={`${styles.logo} ${className}`}
-      href="/"
+      to="/"
     >
       <img src={logo} alt="" width={44} height={44} />
       <span>
         Morpharium
       </span>
-    </a>
+    </Link>
   )
 }
